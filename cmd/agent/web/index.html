@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>agent-go</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside id="sidebar" aria-label="会话导航">
+      <div class="server"><span data-icon="spark"></span>agent-go</div>
+      <button class="new" id="new"><span data-icon="plus"></span>新建会话</button>
+      <label class="search"><input id="session-search" type="search" placeholder="搜索会话" aria-label="搜索会话"><span data-icon="search"></span></label>
+      <nav id="sessions" aria-label="最近会话"></nav>
+    </aside>
+    <main>
+      <header>
+        <button id="toggle-nav" class="icon-button" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="切换会话侧栏"><span data-icon="sidebar"></span></button>
+        <span class="compact-server" aria-hidden="true"><span data-icon="server"></span><i></i></span>
+        <h1 id="title">新建会话</h1>
+        <div class="status"><span id="status-dot" aria-hidden="true"></span><span id="status" role="status">就绪</span></div>
+        <details id="session-menu" class="session-menu" hidden>
+          <summary aria-label="会话操作" title="会话操作">⋯</summary>
+          <button type="button" id="fork" class="quiet">分叉</button>
+        </details>
+      </header>
+      <div id="scroll" class="scroll">
+        <div class="conversation" id="conversation"></div>
+      </div>
+      <div class="composer-area" id="composer-area">
+        <p id="error" class="error" role="alert" hidden></p>
+        <form id="composer" class="composer">
+          <label class="sr-only" for="prompt">消息</label>
+          <textarea id="prompt" placeholder="输入消息…" rows="1" maxlength="8000" required></textarea>
+          <div class="toolbar">
+            <span id="model-label"></span>
+            <div class="grow"></div>
+            <button type="button" id="cancel" class="primary icon-button" aria-label="停止当前轮次" title="停止" hidden><span data-icon="stop"></span></button>
+            <button type="submit" id="send" class="primary icon-button" aria-label="发送" title="发送"><span data-icon="send"></span></button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

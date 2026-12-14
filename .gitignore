@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+/bin/
+/agent
+coverage.out
+/docs/笔试题原文.md
+
+/docs/面试复习.md
